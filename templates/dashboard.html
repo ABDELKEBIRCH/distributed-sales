@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard des ventes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <h1 class="mb-4 text-center">📊 Tableau de bord des ventes</h1>
+
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h4>Total des ventes</h4>
+                <p class="fs-4 text-primary">{{ total }} MAD</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h4>Meilleur magasin</h4>
+                <p class="fs-5 text-success">{{ meilleur_magasin['magasin'] }}</p>
+                <p>Total: {{ meilleur_magasin['total'] }} MAD</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h4>Meilleur produit</h4>
+                <p class="fs-5 text-warning">{{ meilleur_produit['produit'] }}</p>
+                <p>Quantité: {{ meilleur_produit['total_quantite'] }}</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-4">
+
+    <h3>Ventes par magasin</h3>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Magasin</th>
+            <th>Total des ventes (MAD)</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in ventes_magasin %}
+        <tr>
+            <td>{{ item['magasin'] }}</td>
+            <td>{{ item['total'] }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Croissance des ventes (par jour)</h3>
+    <ul>
+        {% for jour in croissance %}
+            <li>{{ jour['jour'] }} → {{ jour['total_ventes'] }} MAD</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
